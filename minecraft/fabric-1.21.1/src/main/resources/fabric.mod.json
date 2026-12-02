@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "starfalldreams",
+  "version": "${version}",
+  "name": "StarfallDreams",
+  "description": "A client-side HUD and singleplayer combat practice overlay.",
+  "authors": ["StarfallDreams"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.starfall.client.StarfallDreamsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
