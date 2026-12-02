@@ -27,7 +27,7 @@ The remapped mod JAR is written to `build/libs/`. Use the JAR without the `-sour
 
 ## Current scope
 
-This initial release provides the menu framework and local module toggles. Module labels are UI placeholders until their individual HUD or accessibility behavior is implemented. It does not include anti-cheat bypasses or server-side exploits.
+This initial release provides the menu framework and local module toggles. Module labels are UI placeholders until their individual HUD or accessibility behavior is implemented. Mouse input uses the Minecraft 1.21.11 event API. It does not include anti-cheat bypasses or server-side exploits.
 
 ## License
 
