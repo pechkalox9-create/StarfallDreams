@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cart3r",
+  "version": "${version}",
+  "name": "CART3R CLIENT",
+  "description": "A customizable crimson-and-black client-side interface and HUD utility mod.",
+  "authors": ["StarfallDreams contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.starfall.cart3r.Cart3rClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

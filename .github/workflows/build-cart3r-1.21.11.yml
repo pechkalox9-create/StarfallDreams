@@ -1,0 +1,49 @@
+name: Build CART3R Fabric 1.21.11
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "minecraft/cart3r-client-1.21.11/**"
+      - ".github/workflows/build-cart3r-1.21.11.yml"
+  pull_request:
+    paths:
+      - "minecraft/cart3r-client-1.21.11/**"
+      - ".github/workflows/build-cart3r-1.21.11.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.1"
+
+      - name: Build remapped mod JAR
+        working-directory: minecraft/cart3r-client-1.21.11
+        run: gradle --no-daemon clean build
+
+      - name: Upload installable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-CLIENT-Minecraft-1.21.11
+          path: |
+            minecraft/cart3r-client-1.21.11/build/libs/cart3r-client-*.jar
+            !minecraft/cart3r-client-1.21.11/build/libs/*-sources.jar
+            !minecraft/cart3r-client-1.21.11/build/libs/*-dev.jar
+          if-no-files-found: error
+          retention-days: 30
