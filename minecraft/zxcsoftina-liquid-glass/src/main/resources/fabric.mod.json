@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "zxcsoftina_glass",
+  "version": "${version}",
+  "name": "zxcSOFTINA Liquid Glass HUD",
+  "description": "A separate glass-style HUD and singleplayer target information overlay.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.zxcsoftina.glass.ZxcSoftinaGlassClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
